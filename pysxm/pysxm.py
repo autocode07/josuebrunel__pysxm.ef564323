@@ -114,11 +114,6 @@ class BaseType(object):
     def __str__(self):
         return '{}'.format(etree.tostring(self.xml, pretty_print=True))
 
-    def save(self, filename):
-        with io.open(filename, 'wb') as fp:
-            content = etree.tostring(self.xml, pretty_print=True)
-            fp.write(content)
-
 
 class SimpleType(BaseType):
     """Data binding class for SimpleType
