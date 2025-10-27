@@ -76,6 +76,7 @@ class BaseType(object):
 
     @property
     def klass(self):
+        """TODO: Implement this function"""
         return self.__class__
 
     @property
