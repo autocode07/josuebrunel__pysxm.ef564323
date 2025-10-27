@@ -81,10 +81,6 @@ class XSimpleType(object):
         self.attrib = kwargs.get('attrib', {})
 
     def __set__(self, instance, value):
-        if self.checker:
-            self.check(instance, value)
-        else:
-            self.check_restriction(instance, value)
         if not self.tagname:
             self.tagname = self.name
         value = NoRestrictionSimpleType(value, self.tagname, self.nsmap, self.attrib)
