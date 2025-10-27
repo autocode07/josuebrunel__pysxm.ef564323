@@ -40,11 +40,6 @@ def is_safe_type(value):
     safe_text = isinstance(value, (str, bytes) if py3 else (basestring,))
     if safe_text:
         return True
-    try:
-        float(value)
-        return True
-    except (ValueError, TypeError):
-        pass
 
     return False
 
