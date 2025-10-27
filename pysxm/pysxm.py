@@ -57,6 +57,17 @@ class BaseType(object):
     nsmap = None
     attrib = {}
 
+    def save(self, filename):
+        with io.open(filename, 'wb') as fp:
+            content = etree.tostring(self.xml, pretty_print=True)
+            fp.write(content)
+
+    @property
+    def tagname(self):
+        if self._tagname:
+            return self._tagname
+        return self.__class__.__name__.lower()
+
     def __repr__(self):
         return '<%s>' % self.tagname
 
@@ -67,16 +78,6 @@ class BaseType(object):
         M = xobject.ElementMaker(annotate=False, namespace=namespace,
                                  nsmap=nsmap)
         return M(tagname, value)
-
-    @property
-    def tagname(self):
-        if self._tagname:
-            return self._tagname
-        return self.__class__.__name__.lower()
-
-    @property
-    def klass(self):
-        return self.__class__
 
     @property
     def xml(self):
@@ -111,13 +112,12 @@ class BaseType(object):
             element.set(key, value)
         return element
 
+    @property
+    def klass(self):
+        return self.__class__
+
     def __str__(self):
         return '{}'.format(etree.tostring(self.xml, pretty_print=True))
-
-    def save(self, filename):
-        with io.open(filename, 'wb') as fp:
-            content = etree.tostring(self.xml, pretty_print=True)
-            fp.write(content)
 
 
 class SimpleType(BaseType):
