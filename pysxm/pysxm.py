@@ -106,9 +106,6 @@ class BaseType(object):
                         continue
                     element.append(xml)
         xobject.deannotate(element, xsi_nil=True, cleanup_namespaces=True)
-        # set element attributes
-        for key, value in self.attrib.items():
-            element.set(key, value)
         return element
 
     def __str__(self):
