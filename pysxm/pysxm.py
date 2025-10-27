@@ -36,7 +36,6 @@ def is_clean(element):
 def is_safe_type(value):
     """Returns True if <value> is string or numeric type
     """
-    py3 = True if sys.version_info.major > 2 else False
     safe_text = isinstance(value, (str, bytes) if py3 else (basestring,))
     if safe_text:
         return True
