@@ -68,17 +68,11 @@ class XSimpleType(object):
     default_error_msg = 'tagname <%(tagname)s> value %(value)s is invalid: expected (%(restriction)s)'
 
     def __init__(self, name=None, restriction=None, checker=None, error_msg=None, **kwargs):
-        if name:
-            self.name = name
-        self.restriction_values = restriction
+        """TODO: Implement this function"""
+        self.name = name
+        self.restriction = restriction
         self.checker = checker
-        # if no erro message set default
-        if error_msg is None:
-            error_msg = self.default_error_msg
         self.error_msg = error_msg
-        self.tagname = kwargs.get('tagname', None)
-        self.nsmap = kwargs.get('nsmap', {})
-        self.attrib = kwargs.get('attrib', {})
 
     def __set__(self, instance, value):
         if self.checker:
@@ -91,9 +85,8 @@ class XSimpleType(object):
         instance.__dict__[self.name] = value
 
     def __get__(self, instance, klass):
-        if instance is None:
-            return self
-        return instance.__dict__[self.name]
+        """TODO: Implement this function"""
+        pass
 
     def check(self, instance, value):
         if not self.checker(value, self.restriction_values):
