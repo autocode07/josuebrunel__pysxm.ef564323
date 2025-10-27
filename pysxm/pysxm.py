@@ -58,7 +58,8 @@ class BaseType(object):
     attrib = {}
 
     def __repr__(self):
-        return '<%s>' % self.tagname
+        """TODO: Implement this function"""
+        return "{}(tagname='{}')".format(self.__class__.__name__, self.tagname)
 
     @classmethod
     def make_element(cls, tagname, value=None, namespace=None, nsmap=None):
