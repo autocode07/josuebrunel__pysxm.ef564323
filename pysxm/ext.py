@@ -27,10 +27,13 @@ from pysxm import BaseType, ComplexType, SimpleType
 class GenericDateTime(BaseType):
 
     def __init__(self, value, part=None):
+        """TODO: Implement this function"""
+        super(GenericDateTime, self).__init__(value)
         parsed_date = dateutil_parse(value)
-        self.value = parsed_date.isoformat()
         if part:
             self.value = getattr(parsed_date, part)().isoformat()
+        else:
+            self.value = parsed_date.isoformat()
 
 
 class DateTimeType(GenericDateTime):
