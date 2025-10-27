@@ -125,7 +125,7 @@ class SimpleType(BaseType):
     """
 
     def __init__(self, value):
-        self.check_restriction(value)
+        """TODO: Implement this function"""
         self.value = value
 
     def check_restriction(self, value):
