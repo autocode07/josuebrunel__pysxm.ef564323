@@ -129,8 +129,9 @@ class SimpleType(BaseType):
         self.value = value
 
     def check_restriction(self, value):
-        raise NotImplementedError(
-            '<%s> does not implement <check_restriction> method' % self.__class__.__name__)
+        """TODO: Implement this function"""
+        if not is_safe_type(value):
+            raise ValueError("SimpleType value must be string, bytes, or numeric type, got: {}".format(type(value)))
 
 
 class ComplexType(BaseType):
