@@ -49,7 +49,7 @@ def is_safe_type(value):
     return False
 
 
-class BaseType(object):
+class BaseType():
     """Base data binding object
     """
     _tagname = None
